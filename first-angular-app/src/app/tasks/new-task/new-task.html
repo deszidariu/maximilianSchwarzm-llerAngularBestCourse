@@ -8,22 +8,22 @@
         type="text"
         id="title"
         name="title"
-        [ngModel]="enteredTitle()"
-        (ngModelChange)="enteredTitle.set($event)"
+        [(ngModel)]="enteredTitle"
       />
     </p>
 
-    <!-- A second control bound to the same signal would stay synchronized. -->
-    <!-- <p>
+    <!-- Best example for two ways binding, having the field duplicated in html, title1 and title2, but liked to same field in typescript, when opening the dialog, 
+     you will se the while typing into one input filed the other one will be changed also -->
+
+    <p>
       <label for="title">Title2</label>
       <input
         type="text"
         id="title2"
         name="title2"
-        [ngModel]="enteredTitle()"
-        (ngModelChange)="enteredTitle.set($event)"
+        [(ngModel)]="enteredTitle"
       />
-    </p> -->
+    </p>
 
     <p>
       <label for="summary">Summary</label>
@@ -31,8 +31,7 @@
         id="summary"
         rows="5"
         name="summary"
-        [ngModel]="enteredSummary()"
-        (ngModelChange)="enteredSummary.set($event)"
+        [(ngModel)]="enteredSummary"
       ></textarea>
     </p>
 
@@ -42,8 +41,7 @@
         type="date"
         id="due-date"
         name="due-date"
-        [ngModel]="enteredDueDate()"
-        (ngModelChange)="enteredDueDate.set($event)"
+        [(ngModel)]="enteredDueDate"
       />
     </p>
 
