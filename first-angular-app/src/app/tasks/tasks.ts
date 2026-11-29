@@ -1,8 +1,9 @@
 import { Component, Input } from '@angular/core';
 import { Task } from './task/task';
+import { NewTask } from './new-task/new-task';
 
 @Component({
-  imports: [Task],
+  imports: [Task, NewTask],
   selector: 'app-tasks',
   styleUrl: './tasks.css',
   templateUrl: './tasks.html',
@@ -10,6 +11,9 @@ import { Task } from './task/task';
 export class Tasks {
   @Input({required: true}) name!: string;
   @Input({required: true}) userId!: string;
+
+  isAddingTask: boolean = false;
+
   tasks = [
     {
       id: 't1',
@@ -42,5 +46,13 @@ export class Tasks {
 
   onCompleteTask(taskId: string) {
     this.tasks = this.tasks.filter((task) => task.id !== taskId);
+  }
+
+  onStartAddTask(){
+    this.isAddingTask = true;
+  }
+
+  onCancelAddTask(){
+    this.isAddingTask = false;
   }
 }
