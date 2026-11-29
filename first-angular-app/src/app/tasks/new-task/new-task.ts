@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -10,9 +10,9 @@ import { FormsModule } from '@angular/forms';
 export class NewTask {
   @Output() cancel = new EventEmitter<void>();
 
-  enteredTitle = signal<string>('');
-  enteredSummary = signal<string>('');
-  enteredDueDate = signal<string>('');
+  enteredTitle: string = '';
+  enteredSummary: string = '';
+  enteredDueDate: string = '';
 
   onCancel() {
     this.cancel.emit();
