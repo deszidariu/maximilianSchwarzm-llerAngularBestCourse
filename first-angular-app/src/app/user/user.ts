@@ -1,8 +1,9 @@
 import { Component, computed, EventEmitter, Input, input, Output, output } from '@angular/core';
 import { type UserType } from './user.model';
+import { Card } from '../shared/card/card';
 
 @Component({
-  imports: [],
+  imports: [Card],
   selector: 'app-user',
   styleUrl: './user.css',
   templateUrl: './user.html',
