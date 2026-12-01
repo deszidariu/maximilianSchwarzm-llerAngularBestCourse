@@ -1,14 +1,15 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { App } from './app';
-import { Tasks } from './tasks/tasks';
 import { User } from './user/user';
 import { Header } from './header/header';
-import { Task } from './tasks/task/task';
+import { FormsModule } from '@angular/forms';
+import { SharedModule } from './shared/shared.module';
+import { TasksModule } from './tasks/tasks.moduel';
 
 @NgModule({
-  declarations: [App],
+  declarations: [App, Header, User],
   bootstrap: [App],
-  imports: [BrowserModule, Header, User, Tasks, Task],
+  imports: [BrowserModule, SharedModule, TasksModule],
 })
 export class AppModule {}

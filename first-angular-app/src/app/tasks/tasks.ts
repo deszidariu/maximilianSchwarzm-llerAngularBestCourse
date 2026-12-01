@@ -1,10 +1,8 @@
 import { Component, inject, Input } from '@angular/core';
-import { Task } from './task/task';
-import { NewTask } from './new-task/new-task';
 import { TasksService } from './tasks.service';
 
 @Component({
-  imports: [Task, NewTask],
+  standalone: false,
   selector: 'app-tasks',
   styleUrl: './tasks.css',
   templateUrl: './tasks.html',

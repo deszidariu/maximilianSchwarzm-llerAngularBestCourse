@@ -1,11 +1,9 @@
 import { Component, inject, Input } from '@angular/core';
 import { type TaskModel } from './task.model';
-import { Card } from '../../shared/card/card';
-import { DatePipe } from '@angular/common';
 import { TasksService } from '../tasks.service';
 
 @Component({
-  imports: [Card, DatePipe],
+  standalone: false,
   selector: 'app-task',
   styleUrl: './task.css',
   templateUrl: './task.html',
