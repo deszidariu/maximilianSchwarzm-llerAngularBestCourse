@@ -1,11 +1,8 @@
-import { Component, signal } from '@angular/core';
-import { Header } from './header/header';
-import { User } from './user/user';
+import { Component } from '@angular/core';
 import { DUMMY_USERS } from './dummy-users';
-import { Tasks } from './tasks/tasks';
 
 @Component({
-  imports: [Header, User, Tasks],
+  standalone: false,
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
