@@ -14,9 +14,9 @@
       @for (result of results; track result.year){
         <tr>
           <td>{{ result.year }}</td>
-          <td>{{ result.valueEndOfYear }}</td>
-          <td>{{ result.interest }}</td>
-          <td>{{ result.totalAmountInvested }}</td>
+          <td>{{ result.valueEndOfYear | currency:"USD":"symbol-narrow" }}</td>
+          <td>{{ result.interest | currency:"USD":"symbol-narrow" }}</td>
+          <td>{{ result.totalAmountInvested | currency:"USD":"symbol-narrow" }}</td>
         </tr>
       }
     </tbody>
