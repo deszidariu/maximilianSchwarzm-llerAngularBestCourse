@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, input } from '@angular/core';
+import { Component, HostBinding, ViewEncapsulation, input } from '@angular/core';
 
 @Component({
   selector: 'app-control',
@@ -7,10 +7,11 @@ import { Component, ViewEncapsulation, input } from '@angular/core';
   templateUrl: './control.component.html',
   styleUrl: './control.component.css',
   encapsulation: ViewEncapsulation.None,
-  host: {
-    class: 'control'
-  }
+  // host: {
+  //   class: 'control'
+  // }
 })
 export class ControlComponent {
+  @HostBinding('class') className = 'control';
   label = input.required<string>()
 }
