@@ -10,7 +10,7 @@
   border: none;
 }
 
-button:hover {
+:host:hover {
   background-color: #551b98;
 }
 
