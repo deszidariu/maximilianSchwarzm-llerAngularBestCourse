@@ -1,4 +1,4 @@
-import { Component, HostBinding, HostListener, ViewEncapsulation, input } from '@angular/core';
+import { Component, ElementRef, HostBinding, HostListener, ViewEncapsulation, inject, input } from '@angular/core';
 
 @Component({
   selector: 'app-control',
@@ -9,7 +9,7 @@ import { Component, HostBinding, HostListener, ViewEncapsulation, input } from '
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'control',
-    // '(click)': 'onClick($event)'
+    '(click)': 'onClickFF($event)'
   }
 })
 export class ControlComponent {
@@ -20,5 +20,11 @@ export class ControlComponent {
   // onClick(event: Event) {
   //   alert('Control clicked!');
   // }
+
+  private el = inject(ElementRef);
+
+  onClickFF(event: Event) {
+    alert(this.el);
+  }
   label = input.required<string>()
 }
