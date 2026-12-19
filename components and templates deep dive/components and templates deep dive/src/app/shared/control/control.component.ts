@@ -9,7 +9,7 @@ import { Component, ElementRef, HostBinding, HostListener, ViewEncapsulation, in
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'control',
-    '(click)': 'onClickFF($event)'
+    // '(click)': 'onClickFF($event)'
   }
 })
 export class ControlComponent {
@@ -21,10 +21,10 @@ export class ControlComponent {
   //   alert('Control clicked!');
   // }
 
-  private el = inject(ElementRef);
+  // private el = inject(ElementRef);
 
-  onClickFF(event: Event) {
-    alert(this.el);
-  }
+  // onClickFF(event: Event) {
+  //   alert(this.el);
+  // }
   label = input.required<string>()
 }
