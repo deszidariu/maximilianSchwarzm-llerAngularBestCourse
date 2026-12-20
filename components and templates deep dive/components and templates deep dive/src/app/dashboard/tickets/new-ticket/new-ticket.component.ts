@@ -12,10 +12,8 @@ import { FormsModule } from '@angular/forms';
 })
 export class NewTicketComponent {
 
-  onSubmit(titleInput: HTMLInputElement) {
-    console.dir(titleInput.value);
-
-    titleInput.value = 'qqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';
-    console.log('change titleInput.value', titleInput.value);
+  onSubmit(title: string, ticketText: string) {
+    console.log('Title:', title);
+    console.log('Ticket Text:', ticketText);
   }
 }
