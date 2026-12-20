@@ -8,5 +8,20 @@ import { Component } from '@angular/core';
   styleUrl: './server-status.component.css'
 })
 export class ServerStatusComponent {
-    currentStatus = 'offline';
+    currentStatus: 'online' | 'offline' | 'unknown' = 'offline';
+
+    constructor() {
+      // setInterval is used to simulate server status changes every 5 seconds, 
+      // will be run automatically at every 5 seconds after the component is initialized
+      setInterval(() => {
+        const rnd = Math.random();
+        if (rnd < 0.5) {
+          this.currentStatus = 'online';
+        } else if (rnd < 0.9) {
+          this.currentStatus = 'offline';
+        } else {
+          this.currentStatus = 'unknown';
+        }
+      }, 5000);
+    }
 }
