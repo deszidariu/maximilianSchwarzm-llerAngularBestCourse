@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostBinding, HostListener, ViewEncapsulation, inject, input } from '@angular/core';
+import { Component, ContentChild, ElementRef, HostBinding, HostListener, ViewEncapsulation, inject, input } from '@angular/core';
 
 @Component({
   selector: 'app-control',
@@ -9,7 +9,7 @@ import { Component, ElementRef, HostBinding, HostListener, ViewEncapsulation, in
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'control',
-    // '(click)': 'onClickFF($event)'
+    '(click)': 'onClickFF($event)'
   }
 })
 export class ControlComponent {
@@ -26,5 +26,12 @@ export class ControlComponent {
   // onClickFF(event: Event) {
   //   alert(this.el);
   // }
+
+  @ContentChild('input') private control?: ElementRef<HTMLInputElement | HTMLTextAreaElement> | undefined;
+
   label = input.required<string>()
+
+  onClickFF() {
+    console.log(this.control);
+  }
 }
