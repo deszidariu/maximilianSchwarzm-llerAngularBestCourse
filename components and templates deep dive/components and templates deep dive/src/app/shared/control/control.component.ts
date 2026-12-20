@@ -1,4 +1,4 @@
-import { Component, ContentChild, ElementRef, HostBinding, HostListener, ViewEncapsulation, inject, input } from '@angular/core';
+import { Component, ContentChild, ElementRef, HostBinding, HostListener, ViewEncapsulation, contentChild, inject, input } from '@angular/core';
 
 @Component({
   selector: 'app-control',
@@ -9,7 +9,7 @@ import { Component, ContentChild, ElementRef, HostBinding, HostListener, ViewEnc
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'control',
-    '(click)': 'onClickFF($event)'
+    '(click)': 'onClickFF()'
   }
 })
 export class ControlComponent {
@@ -27,11 +27,14 @@ export class ControlComponent {
   //   alert(this.el);
   // }
 
-  @ContentChild('input') private control?: ElementRef<HTMLInputElement | HTMLTextAreaElement> | undefined;
+  //@ContentChild('input') private control?: ElementRef<HTMLInputElement | HTMLTextAreaElement> | undefined;
+
+  // this contentChild() function is a Signal and it is an alternative to @ContentChild
+  private control = contentChild<ElementRef<HTMLInputElement | HTMLTextAreaElement>>('input')
 
   label = input.required<string>()
 
   onClickFF() {
-    console.log(this.control);
+    console.log(this.control());
   }
 }
