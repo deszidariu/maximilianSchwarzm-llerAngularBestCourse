@@ -13,7 +13,13 @@
         <textarea name="request" id="request" rows="3" #textInput></textarea>
     </app-control>
     <p>
-        <button appButton>
+        <!--
+          #btn creates a template reference for the host element on which appButton
+          is applied. In this template, appButton is a ButtonComponent, so #btn
+          also provides direct access to that component instance in the template.
+          It does not create a variable in the component TypeScript class.
+        -->
+        <button appButton #btn>
           Submit
           <span ngProjectAs="icon">→</span>
         </button>
