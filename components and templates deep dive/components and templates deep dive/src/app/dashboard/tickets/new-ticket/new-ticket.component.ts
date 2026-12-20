@@ -1,4 +1,4 @@
-import { Component, ElementRef, viewChild, ViewChild } from '@angular/core';
+import { Component, ElementRef, viewChild } from '@angular/core';
 import { ButtonComponent } from '../../../shared/button/button.component';
 import { ControlComponent } from '../../../shared/control/control.component';
 import { FormsModule } from '@angular/forms';
@@ -19,6 +19,8 @@ export class NewTicketComponent {
   // viewChild() function is used to get a reference to the form element in the template.
   // can replace the @ViewChild decorator with viewChild() function to get a reference to the form element in the template.
   // it is a Signal function that returns a Signal of the form element.
+  //
+  // also here to select multiple references of the form element, we can use viewChildren() function instead of viewChild() function.
   private form = viewChild.required<ElementRef<HTMLFormElement>>('form');
 
 
