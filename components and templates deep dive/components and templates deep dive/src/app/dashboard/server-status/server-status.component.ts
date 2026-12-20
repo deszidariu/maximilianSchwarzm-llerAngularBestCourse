@@ -10,7 +10,7 @@ import { Component } from '@angular/core';
 export class ServerStatusComponent {
     currentStatus: 'online' | 'offline' | 'unknown' = 'offline';
 
-    constructor() {
+    ngOnInit() {
       // setInterval is used to simulate server status changes every 5 seconds, 
       // will be run automatically at every 5 seconds after the component is initialized
       setInterval(() => {
