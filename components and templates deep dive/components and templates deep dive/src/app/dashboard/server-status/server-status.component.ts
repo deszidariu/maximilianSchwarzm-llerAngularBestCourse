@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, DestroyRef, inject, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, effect, inject, OnDestroy, OnInit, signal } from '@angular/core';
 
 @Component({
   selector: 'app-server-status',
@@ -8,24 +8,36 @@ import { AfterViewInit, Component, DestroyRef, inject, OnDestroy, OnInit } from 
   styleUrl: './server-status.component.css'
 })
 export class ServerStatusComponent implements OnInit {
-    currentStatus: 'online' | 'offline' | 'unknown' = 'offline';
+    // Stores the current server status.
+    // Calling the signal reads its value; set() updates the value and notifies Angular.
+    currentStatus = signal<'online' | 'offline' | 'unknown'>('offline');
     private destroyRef: DestroyRef = inject(DestroyRef);
+
+    constructor() {
+      // Runs when Angular creates the component effect and whenever currentStatus changes.
+      // This example logs the latest value, but effects are usually used for side effects.
+      effect(() => {
+        console.log(this.currentStatus());
+      });
+    }
     
     ngOnInit() {
       console.log('ON INIT');
-      // setInterval is used to simulate server status changes every 5 seconds, 
-      // will be run automatically at every 5 seconds after the component is initialized
+      // Simulates server status updates every five seconds.
+      // setInterval runs the callback repeatedly until it is cleared.
       const intervalId = setInterval(() => {
         const rnd = Math.random();
         if (rnd < 0.5) {
-          this.currentStatus = 'online';
+          this.currentStatus.set('online');
         } else if (rnd < 0.9) {
-          this.currentStatus = 'offline';
+          this.currentStatus.set('offline');
         } else {
-          this.currentStatus = 'unknown';
+          this.currentStatus.set('unknown');
         }
       }, 5000);
 
+      // Clear the interval when Angular destroys this component.
+      // This prevents the callback from continuing after the component is removed.
       this.destroyRef.onDestroy(() => {
         clearInterval(intervalId);
       });
