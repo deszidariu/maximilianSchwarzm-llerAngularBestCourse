@@ -1,4 +1,4 @@
-import { Component, ContentChild, ElementRef, HostBinding, HostListener, ViewEncapsulation, contentChild, inject, input } from '@angular/core';
+import { Component, ContentChild, ElementRef, HostBinding, HostListener, ViewEncapsulation, afterNextRender, afterRender, contentChild, inject, input } from '@angular/core';
 
 @Component({
   selector: 'app-control',
@@ -31,6 +31,24 @@ export class ControlComponent {
 
   // this contentChild() function is a Signal and it is an alternative to @ContentChild
   private control = contentChild<ElementRef<HTMLInputElement | HTMLTextAreaElement>>('input')
+
+  constructor() {
+    // Runs after Angular finishes a render cycle and the DOM has been updated.
+    // It is registered again for every future render, so it is not limited to
+    // the component's initial rendering. Use it for DOM-dependent work that must
+    // happen after Angular updates the view, such as measuring layout or reading
+    // element positions.
+    // Use it only for browser-side work that must happen after Angular updates the DOM.
+    afterRender(() => {
+      console.log('after render');
+    });
+
+    // Runs only after the next application render, then unregisters itself.
+    // Use it for a one-time browser-side operation after the DOM is updated.
+    afterNextRender(() => {
+      console.log('after next render');
+    });
+  }
 
   label = input.required<string>()
 
