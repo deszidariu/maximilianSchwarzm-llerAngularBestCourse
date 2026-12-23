@@ -17,6 +17,8 @@ export class NewTicketComponent implements OnInit, AfterViewInit {
 
   add = output<{title: string; text: string}>();
 
+  enteredTitle = '';
+  enteredText = ''
 
   // viewChild() function is used to get a reference to the form element in the template.
   // can replace the @ViewChild decorator with viewChild() function to get a reference to the form element in the template.
@@ -35,10 +37,10 @@ export class NewTicketComponent implements OnInit, AfterViewInit {
     console.log(this.form?.nativeElement);
   }
 
-  onSubmit(title: string, ticketText: string) {
-    this.add.emit({title: title, text: ticketText});
-    console.log('Title:', title);
-    console.log('Ticket Text:', ticketText);
+  onSubmit() {
+    this.add.emit({title: this.enteredTitle, text: this.enteredText});
+    console.log('Title:', this.enteredTitle);
+    console.log('Ticket Text:', this.enteredText);
     this.form?.nativeElement.reset();
   }
 }
