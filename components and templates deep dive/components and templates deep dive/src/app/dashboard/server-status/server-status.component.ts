@@ -17,7 +17,7 @@ export class ServerStatusComponent implements OnInit {
       // Runs when Angular creates the component effect and whenever currentStatus changes.
       // This example logs the latest value, but effects are usually used for side effects.
       effect(() => {
-        console.log(this.currentStatus());
+        console.log('server status: %o',this.currentStatus());
       });
     }
     
