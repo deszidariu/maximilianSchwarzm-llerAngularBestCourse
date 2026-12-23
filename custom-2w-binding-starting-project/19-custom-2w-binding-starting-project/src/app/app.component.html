@@ -1,0 +1,12 @@
+<div id="inputs">
+  <p>
+    <label>Width</label>
+    <input type="number" step="1.0" [(ngModel)]="rectSize.width" />
+  </p>
+  <p>
+    <label>Height</label>
+    <input type="number" step="1.0" [(ngModel)]="rectSize.height" />
+  </p>
+</div>
+<!-- Custom two-way binding: passes rectSize to app-rect's size input and receives sizeChange updates back into rectSize. -->
+<app-rect [(size)]="rectSize" />
