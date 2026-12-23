@@ -39,7 +39,7 @@ export class NewTicketComponent implements OnInit, AfterViewInit {
 
   onSubmit() {
     this.add.emit({title: this.enteredTitle, text: this.enteredText});
-    console.log('Title:', this.enteredTitle);
-    console.log('Ticket Text:', this.enteredText);
+    this.enteredText = '';
+    this.enteredTitle = '';
   }
 }
