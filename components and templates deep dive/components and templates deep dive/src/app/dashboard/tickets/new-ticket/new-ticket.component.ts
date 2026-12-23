@@ -41,6 +41,5 @@ export class NewTicketComponent implements OnInit, AfterViewInit {
     this.add.emit({title: this.enteredTitle, text: this.enteredText});
     console.log('Title:', this.enteredTitle);
     console.log('Ticket Text:', this.enteredText);
-    this.form?.nativeElement.reset();
   }
 }
