@@ -1,5 +1,6 @@
 import { Directive, ElementRef, inject, input } from "@angular/core";
 
+// this is and attribute directive
 @Directive({
     selector: 'a[appSafeLink]',
     standalone: true,

@@ -2,6 +2,7 @@ import { Directive, effect, inject, input, TemplateRef, ViewContainerRef } from 
 import { Permission } from './auth.model';
 import { AuthService } from './auth.service';
 
+// AuthDirective is a structural directive
 @Directive({
   selector: '[appAuth]',
   standalone: true,
