@@ -5,10 +5,21 @@
 
   <app-auth />
 
-  @if (isAdmin())
+  <!-- @if (isAdmin())
   {
   <p>Only admin should see this!</p>
-  }
+  } -->
   <!-- another way of doing this with ngIf structural  directive -->
-   <!-- <p *ngIf="isAdmin()">Only admin should see this!</p> -->
+  <!--
+    What: <ng-template> defines content Angular does not render until needed.
+    When: Use it for content that should be shown conditionally or reused.
+    Connection: * is shorthand. For example,
+      <p *ngIf="isAdmin">...</p>
+    becomes:
+      <ng-template [ngIf]="isAdmin"><p>...</p></ng-template>
+    Here: appAuth="admin" passes the required permission to the directive.
+  -->
+   <ng-template appAuth="admin">
+      <p>Only admin should see this!</p>
+   </ng-template>
 </main>
