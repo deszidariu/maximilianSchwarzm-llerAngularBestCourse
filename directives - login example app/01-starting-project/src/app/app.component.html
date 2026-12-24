@@ -5,10 +5,10 @@
 
   <app-auth />
 
-  <!-- @if (isAdmin())
+  @if (isAdmin())
   {
   <p>Only admin should see this!</p>
-  } -->
+  }
   <!-- another way of doing this with ngIf structural  directive -->
-     <p *ngIf="isAdmin()">Only admin should see this!</p>
+   <!-- <p *ngIf="isAdmin()">Only admin should see this!</p> -->
 </main>
