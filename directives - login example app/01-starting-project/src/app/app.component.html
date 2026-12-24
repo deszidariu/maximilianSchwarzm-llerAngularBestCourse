@@ -9,8 +9,10 @@
   {
   <p>Only admin should see this!</p>
   } -->
-  <!-- another way of doing this with ngIf structural  directive -->
-  <!--
+
+
+  <!-- another way of doing this with ngIf structural  directive
+  
     What: <ng-template> defines content Angular does not render until needed.
     When: Use it for content that should be shown conditionally or reused.
     Connection: * is shorthand. For example,
@@ -18,8 +20,11 @@
     becomes:
       <ng-template [ngIf]="isAdmin"><p>...</p></ng-template>
     Here: appAuth="admin" passes the required permission to the directive.
-  -->
+ 
    <ng-template appAuth="admin">
       <p>Only admin should see this!</p>
-   </ng-template>
+   </ng-template> -->
+
+   <!-- shorther way of managing directives with * instead of using <ng-template> -->
+   <p *appAuth="'admin'">Only admin should see this!</p>
 </main>
