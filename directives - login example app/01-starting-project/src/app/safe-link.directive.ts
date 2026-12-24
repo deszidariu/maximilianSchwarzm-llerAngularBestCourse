@@ -1,4 +1,5 @@
 import { Directive, ElementRef, inject, input } from "@angular/core";
+import { LogDirective } from "./log.directive";
 
 // this is and attribute directive
 @Directive({
@@ -6,7 +7,11 @@ import { Directive, ElementRef, inject, input } from "@angular/core";
     standalone: true,
     host: {
         '(click)': 'onConfirmLeavePage($event)'
-    }
+    },
+    // hostDirectives applies reusable directive behavior to this directive's host.
+    // Use it when the host should always get that behavior without adding another
+    // directive attribute in each template. Here, LogDirective logs link clicks.
+    hostDirectives: [LogDirective]
 })
 export class SafeLinkDirective {
     queryParam = input('myapp', { alias: 'appSafeLink' })

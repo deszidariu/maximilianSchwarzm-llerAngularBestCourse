@@ -26,7 +26,7 @@
    </ng-template> -->
 
    <!-- shorther way of managing directives with * instead of using <ng-template> -->
-   <p *appAuth="'admin'" class="protected-content admin">Only admin should see this!</p>
+   <p *appAuth="'admin'" appLog class="protected-content admin">Only admin should see this!</p>
    <p *appAuth="'user'" class="protected-content unauthenticated">Regular user should see this!</p>
    <p *appAuth="'guest'" class="protected-content authenticated">Guest user should see this!</p>
 </main>
