@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { Task } from './task.model';
+import { Task, TaskStatus } from './task.model';
 
 @Injectable({
   providedIn: 'root',
@@ -22,5 +22,12 @@ export class TasksService {
 
     // Updates the tasks signal using the previous task list and appends newTask; for example, [task1, task2] becomes [task1, task2, newTask].
     this.tasks.update((oldTasks) => [...oldTasks, newTask]);
+  }
+
+  updateTasksStatus(taskId: string, newStatus: TaskStatus)
+  {
+    this.tasks.update((oldTasks) => 
+      oldTasks.map((task) => 
+        task.id === taskId ? { ...task, status: newStatus } : task));
   }
 }
