@@ -23,6 +23,11 @@ export class AppComponent {
   ];
 
   onReset(index: number) {
-    this.historicTemperatures[index] = 18;
+    // The sort pipe is pure, so Angular caches its result while the input reference is unchanged.
+    // Reassigning historicTemperatures gives it a new reference and refreshes the sorted result;
+    // directly mutating the existing array would leave that reference unchanged.
+    const newTemps = [...this.historicTemperatures];
+    newTemps[index] = 18;
+    this.historicTemperatures = newTemps;
   }
 }
