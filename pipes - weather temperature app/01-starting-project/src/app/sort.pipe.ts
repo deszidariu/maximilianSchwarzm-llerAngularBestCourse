@@ -3,6 +3,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 @Pipe({
   name: 'sort',
   standalone: true,
+  // impure pipe
   pure: false
 })
 export class SortPipe implements PipeTransform {
