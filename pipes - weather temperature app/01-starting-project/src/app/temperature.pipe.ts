@@ -1,23 +1,42 @@
-import { Pipe, PipeTransform } from "@angular/core";
+import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-    name: 'temp',
-    standalone: true
+  name: 'temp',
+  standalone: true,
 })
 export class TemperaturePipe implements PipeTransform {
-    transform(value: string | number) {
-        let val: number;
+  transform(
+    value: string | number,
+    inputType: 'cel' | 'fah',
+    outputType?: 'cel' | 'fah',
+  ) {
+    let val: number;
 
-        if (typeof value === 'string')
-        {
-            val = parseFloat(value);
-        } else {
-            val = value;
-        }
-
-        // convert celsius to fahrenheit.
-        const outputTemp = val * (9/5) + 32;
-
-        return `${outputTemp} °F`;
+    if (typeof value === 'string') {
+      val = parseFloat(value);
+    } else {
+      val = value;
     }
+
+    let outputTemp: number;
+
+    if (inputType === 'cel' && outputType === 'fah') {
+      // convert celsius to fahrenheit.
+      outputTemp = val * (9 / 5) + 32;
+    } else if (inputType === 'fah' && outputType === 'cel') {
+      outputTemp = (val - 32) * (5 / 9);
+    } else {
+      outputTemp = val;
+    }
+
+    let symbol: '°C' | '°F';
+
+    if (!outputType) {
+      symbol = inputType === 'cel' ? '°C' : '°F';
+    } else {
+      symbol = outputType === 'cel' ? '°C' : '°F';
+    }
+
+    return `${outputTemp} ${symbol}`;
+  }
 }
