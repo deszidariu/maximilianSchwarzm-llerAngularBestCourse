@@ -6,7 +6,7 @@
    and also unsubscribe this component when should not be active anymore
    and in addition to that, it will also trigger change detection for this component
    whenever a new values is received from that subject-->
-  @for (message of messages$ | async; track message) {
+  @for (message of messages(); track message) {
     <li>{{ message }}</li>
   }
 </ul>

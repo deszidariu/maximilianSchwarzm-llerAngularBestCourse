@@ -1,24 +1,15 @@
-import { Injectable } from '@angular/core';
-// Provides a stream that keeps and emits the latest message list.
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 
 @Injectable({
   providedIn: 'root',
 })
 export class MessagesService {
-  // Start with an empty list and send it to subscribers.
-  messages$ = new BehaviorSubject<string[]>([]);
+  private messages = signal<string[]>([]);
+  enteredText = signal('');
 
-  private messages: string[] = [];
-  get allMessages() {
-    // return a copy of this.messages
-    return [...this.messages];
-  } 
+  allMessages = this.messages.asReadonly();
 
   addMessage(message: string) {
-    this.messages = [...this.messages, message];
-
-    // Send the updated list to every subscriber.
-    this.messages$.next(this.messages);
+    this.messages.update((oldMessages) => [...oldMessages, message]);
   }
 }

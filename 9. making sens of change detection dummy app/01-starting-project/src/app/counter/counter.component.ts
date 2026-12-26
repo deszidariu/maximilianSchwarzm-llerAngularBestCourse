@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, NgZone, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
 
 import { InfoMessageComponent } from '../info-message/info-message.component';
 
@@ -11,8 +11,6 @@ import { InfoMessageComponent } from '../info-message/info-message.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CounterComponent implements OnInit {
-  private zone = inject(NgZone);
-
   ngOnInit(): void {
     // This timer is scheduled for about 4 seconds from now. When its
     // callback updates the count signal, Zone.js lets Angular know the
@@ -22,14 +20,9 @@ export class CounterComponent implements OnInit {
       this.count.set(0);
     }, 4000);
 
-    // runOutsideAngular schedules this timer outside Angular's zone. Its
-    // callback still runs and logs, but its completion alone does not trigger
-    // change detection or re-evaluate the debugOutput template bindings.
-    this.zone.runOutsideAngular(() => {
-      setTimeout(() => {
+    setTimeout(() => {
       console.log('Timer expire');
     }, 5000);
-    });
   }
   count = signal(0);
 
