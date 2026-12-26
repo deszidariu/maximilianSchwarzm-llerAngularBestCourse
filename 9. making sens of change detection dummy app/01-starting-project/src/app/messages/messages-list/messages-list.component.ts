@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { MessagesService } from '../messages.service';
 
 @Component({
   selector: 'app-messages-list',
@@ -8,7 +9,10 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MessagesListComponent {
-  messages = input.required<string[]>();
+  private messageService = inject(MessagesService);
+  get messages() {
+    return this.messageService.allMessages;
+  }
 
   // Zone.js does not call this getter directly. It observes events such as
   // a button click and lets Angular know the event has finished. Angular
