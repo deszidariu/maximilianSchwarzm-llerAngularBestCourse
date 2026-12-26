@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 
 import { MessagesListComponent } from './messages-list/messages-list.component';
 import { NewMessageComponent } from './new-message/new-message.component';
@@ -9,15 +9,13 @@ import { NewMessageComponent } from './new-message/new-message.component';
   templateUrl: './messages.component.html',
   styleUrl: './messages.component.css',
   imports: [MessagesListComponent, NewMessageComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MessagesComponent {
   messages = signal<string[]>([]);
 
-  // Zone.js does not call this getter directly. It observes events such as
-  // a button click and lets Angular know the event has finished. Angular
-  // then runs change detection and re-evaluates this template binding; the
-  // getter runs again whenever Angular checks it, even if its value is
-  // unchanged.
+  // OnPush can make Angular skip this component.
+  // This getter runs only when Angular checks it.
   get debugOutput() {
     console.log('[Messages] "debugOutput" binding re-evaluated.');
     return 'Messages Component Debug Output';
