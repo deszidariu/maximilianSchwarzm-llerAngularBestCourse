@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+// Angular tools for this component, its setup, and OnPush change detection.
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, input, OnInit } from '@angular/core';
+// Provides the message updates this component displays.
 import { MessagesService } from '../messages.service';
 
 @Component({
@@ -8,11 +10,22 @@ import { MessagesService } from '../messages.service';
   styleUrl: './messages-list.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class MessagesListComponent {
-  private messageService = inject(MessagesService);
-  get messages() {
-    return this.messageService.allMessages;
+export class MessagesListComponent implements OnInit {
+  // Start listening for message updates when the component initializes.
+  ngOnInit(): void {
+    // Receive each new message list from the service.
+    this.messageService.messages$.subscribe((messages) => {
+      // Save the latest list for the template.
+      this.messages = messages;
+      // Ask Angular to check this OnPush component.
+      this.changeDetectorRef.markForCheck();
+    });
   }
+  private messageService = inject(MessagesService); // Get the shared message service.
+
+  private changeDetectorRef = inject(ChangeDetectorRef); // Get the tool that marks this view for checking.
+
+  messages: string[] = []; // Hold the messages shown in the template.
 
   // Zone.js does not call this getter directly. It observes events such as
   // a button click and lets Angular know the event has finished. Angular
