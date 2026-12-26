@@ -14,8 +14,10 @@ import { NewMessageComponent } from './new-message/new-message.component';
 export class MessagesComponent {
   messages = signal<string[]>([]);
 
-  // OnPush can make Angular skip this component.
-  // This getter runs only when Angular checks it.
+  // Angular may run change detection after an event, but OnPush can skip this
+  // component when the event is unrelated. If an event happens here or in a
+  // child, or the messages signal changes, Angular checks this view and calls
+  // this getter.
   get debugOutput() {
     console.log('[Messages] "debugOutput" binding re-evaluated.');
     return 'Messages Component Debug Output';
