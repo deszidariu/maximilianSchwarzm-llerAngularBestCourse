@@ -11,6 +11,11 @@ import { MessagesComponent } from './messages/messages.component';
   imports: [CounterComponent, MessagesComponent],
 })
 export class AppComponent {
+  // Zone.js does not call this getter directly. It observes events such as
+  // a button click and lets Angular know the event has finished. Angular
+  // then runs change detection and re-evaluates this template binding; the
+  // getter runs again whenever Angular checks it, even if its value is
+  // unchanged.
   get debugOutput() {
     console.log('[AppComponent] "debugOutput" binding re-evaluated.');
     return 'AppComponent Component Debug Output';

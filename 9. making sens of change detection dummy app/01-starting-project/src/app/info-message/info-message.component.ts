@@ -8,6 +8,11 @@ import { Component } from '@angular/core';
   styleUrl: './info-message.component.css',
 })
 export class InfoMessageComponent {
+  // Zone.js does not call this getter directly. It observes events such as
+  // a button click and lets Angular know the event has finished. Angular
+  // then runs change detection and re-evaluates this template binding; the
+  // getter runs again whenever Angular checks it, even if its value is
+  // unchanged.
   get debugOutput() {
     console.log('[InfoMessages] "debugOutput" binding re-evaluated.');
     return 'InfoMessage Component Debug Output';

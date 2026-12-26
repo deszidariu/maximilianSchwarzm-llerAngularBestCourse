@@ -12,6 +12,11 @@ import { InfoMessageComponent } from '../info-message/info-message.component';
 export class CounterComponent {
   count = signal(0);
 
+  // Zone.js does not call this getter directly. It observes events such as
+  // a button click and lets Angular know the event has finished. Angular
+  // then runs change detection and re-evaluates this template binding; the
+  // getter runs again whenever Angular checks it, even if its value is
+  // unchanged.
   get debugOutput() {
     console.log('[Counter] "debugOutput" binding re-evaluated.');
     return 'Counter Component Debug Output';
