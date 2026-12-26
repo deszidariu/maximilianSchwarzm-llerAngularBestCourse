@@ -1,5 +1,12 @@
 <ul>
-  @for (message of messages; track message) {
+  <!-- using async pipe on an observable (bahviorSubject), 
+   angular will set up a subscription , 
+   will read the values emitted by those subject and 
+   will provide the values in template 
+   and also unsubscribe this component when should not be active anymore
+   and in addition to that, it will also trigger change detection for this component
+   whenever a new values is received from that subject-->
+  @for (message of messages$ | async; track message) {
     <li>{{ message }}</li>
   }
 </ul>
