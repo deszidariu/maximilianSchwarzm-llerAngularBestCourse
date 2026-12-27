@@ -1,6 +1,6 @@
 import { Component, computed, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { interval, map } from 'rxjs';
+import { interval, map, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -15,6 +15,8 @@ export class AppComponent implements OnInit {
 
   
   interval$ = interval(1000);
+
+  // this to Signal will automatically unsibscribe
   intervalSignal = toSignal(this.interval$, { initialValue: 0 });
 
 
@@ -26,6 +28,41 @@ export class AppComponent implements OnInit {
 
   private destoryRef = inject(DestroyRef);
 
+
+
+  // custom observable
+  // this function which we pass to the Observable, this arrow function
+  // will be executed by rxjs whenever we subscribe to this Observable
+  // subscriber from (subscriber), represents the observer.
+  //
+  // when we set up a subscribtion by calling .subscribe() we
+  // define what happens when next event is triggered
+  // but when creating the observable, we control when exacly
+  // that next event will be emitted
+  customInterval$ = new Observable((subscriber) => {
+    let timesExecuted = 0;
+    const interval = setInterval(() => {
+      // you can emit errors
+      //subscriber.error();
+
+      if (timesExecuted >3){
+        // stop emitting
+        clearInterval(interval);
+        subscriber.complete();
+        return;
+      }
+
+      console.log('Emitting new value ...');
+      subscriber.next({
+        message: 'New value'
+      });
+      timesExecuted++;
+    }, 2000);
+  });
+
+
+
+
   constructor() {
     // the function that is inside effect(), will automatically be re-executed by Angular, 
     // whenever any Signal, you use inside this function, updates
@@ -35,6 +72,14 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.customInterval$.subscribe({
+      next: (valueEmittedInObservableDefinitionLine42) => console.log(valueEmittedInObservableDefinitionLine42),
+      complete: () => console.log("Completed"),
+      error: (err) => console.log(err)
+    });
+
+
+
     this.clickCount$.subscribe({
       next: (val) => console.log(`Clicked button ${this.clickCount()} times`)
     });
