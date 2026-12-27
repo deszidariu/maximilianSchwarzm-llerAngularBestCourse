@@ -1,4 +1,5 @@
 import { Component, computed, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
 import { interval, map } from 'rxjs';
 
 @Component({
@@ -9,6 +10,8 @@ import { interval, map } from 'rxjs';
 export class AppComponent implements OnInit {
   clickCount = signal(0);
   interval = signal(0);
+
+  clickCount$ = toObservable(this.clickCount);
 
   // Angular will recognize that we are using a signal (this.interval())
   // inside computed, and will recompute the computed function
@@ -21,12 +24,16 @@ export class AppComponent implements OnInit {
   constructor() {
     // the function that is inside effect(), will automatically be re-executed by Angular, 
     // whenever any Signal, you use inside this function, updates
-    effect(() => {
-      console.log(`Clicked button ${this.clickCount()} times`);
-    });
+    // effect(() => {
+    //   console.log(`Clicked button ${this.clickCount()} times`);
+    // });    
   }
 
   ngOnInit(): void {
+    this.clickCount$.subscribe({
+      next: (val) => console.log(`Clicked button ${this.clickCount()} times`)
+    });
+
     // const subscription = interval(1000).pipe(
     //   map((val) => val * 2)
     // ).subscribe({
@@ -46,7 +53,7 @@ export class AppComponent implements OnInit {
      // old way is not emitting the value until someone subscribes to the observable
     setInterval(() => {
       this.interval.update(previosIntervalNumber => previosIntervalNumber + 1);
-      console.log(this.doubleInterval());
+      //console.log(this.doubleInterval());
     }, 1000);
   }
 
