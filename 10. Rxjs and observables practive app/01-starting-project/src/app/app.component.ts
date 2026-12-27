@@ -1,4 +1,4 @@
-import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { interval, map } from 'rxjs';
 
 @Component({
@@ -8,6 +8,14 @@ import { interval, map } from 'rxjs';
 })
 export class AppComponent implements OnInit {
   clickCount = signal(0);
+  interval = signal(0);
+
+  // Angular will recognize that we are using a signal (this.interval())
+  // inside computed, and will recompute the computed function
+  // and will change the value of doubleInterval
+  // every time this.interval() value changes
+  doubleInterval = computed(() => this.interval() * 2);
+
   private destoryRef = inject(DestroyRef);
 
   constructor() {
@@ -19,17 +27,23 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const subscription = interval(1000).pipe(
-      map((val) => val * 2)
-    ).subscribe({
-      next: (val) => console.log(),
-      complete: () => {},
-      error: (error) => { console.log(error) }
-    });
+    // const subscription = interval(1000).pipe(
+    //   map((val) => val * 2)
+    // ).subscribe({
+    //   next: (val) => console.log(val),
+    //   complete: () => {},
+    //   error: (error) => { console.log(error) }
+    // });
 
-    this.destoryRef.onDestroy(() => {
-      subscription.unsubscribe();
-    });
+    // this.destoryRef.onDestroy(() => {
+    //   subscription.unsubscribe();
+    // });
+
+     // another way of doing what the commented code from above does but with signals
+    setInterval(() => {
+      this.interval.update(previosIntervalNumber => previosIntervalNumber + 1);
+      console.log(this.doubleInterval());
+    }, 1000);
   }
 
   onClick() {
