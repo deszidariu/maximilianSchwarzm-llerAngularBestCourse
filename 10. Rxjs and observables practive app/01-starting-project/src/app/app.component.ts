@@ -40,6 +40,10 @@ export class AppComponent implements OnInit {
     // });
 
      // another way of doing what the commented code from above does but with signals
+     // 
+     // difference between this way of doing this dummy value doubled
+     // and the old way is that 
+     // old way is not emitting the value until someone subscribes to the observable
     setInterval(() => {
       this.interval.update(previosIntervalNumber => previosIntervalNumber + 1);
       console.log(this.doubleInterval());
