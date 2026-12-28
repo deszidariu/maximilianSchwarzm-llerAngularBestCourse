@@ -16,6 +16,7 @@ import { map } from 'rxjs';
 export class AvailablePlacesComponent implements OnInit {
   places = signal<Place[] | undefined>(undefined);
   isFetching = signal(false);
+  error = signal('');
   private destroyRef = inject(DestroyRef);
 
   private httpClient = inject(HttpClient);
@@ -34,6 +35,10 @@ export class AvailablePlacesComponent implements OnInit {
         },
         complete: () => {
           this.isFetching.set(false);
+        },
+        error: (err) => {
+          console.log(err);
+          this.error.set('Something went wrong fetching available places. Please try again later.');
         }
       });
 
