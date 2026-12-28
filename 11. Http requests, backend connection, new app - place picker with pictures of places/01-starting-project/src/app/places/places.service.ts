@@ -32,11 +32,18 @@ export class PlacesService {
   }
 
   addPlaceToUserPlaces(place: Place) {
-    this.userPlaces.update(prevPlaces => [...prevPlaces, place]);
+    const previousPlaces = this.userPlaces();
+    this.userPlaces.set([...previousPlaces, place]);
 
     return this.httpClient.put('http://localhost:3000/user-places', {
       placeId: place.id,
-    });
+    })
+    .pipe(
+      catchError(error => {
+        this.userPlaces.set(previousPlaces);
+        return throwError(() => new Error('Failed to store selected place'));
+      })
+    );
   }
 
   removeUserPlace(place: Place) {}
