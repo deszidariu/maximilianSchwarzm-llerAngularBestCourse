@@ -43,7 +43,9 @@ export class AvailablePlacesComponent implements OnInit {
   }
 
   onSelectPlace(selectedPlace: Place) {
-    const subscription = this.placesService.addPlaceToUserPlaces(selectedPlace).subscribe({
+    const subscription = this.placesService
+    .addPlaceToUserPlaces(selectedPlace)
+    .subscribe({
       next: (responseData) => console.log(responseData)
     });
 
