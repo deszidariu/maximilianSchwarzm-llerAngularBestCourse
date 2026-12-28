@@ -55,7 +55,7 @@ export class AvailablePlacesComponent implements OnInit {
     this.httpClient.put('http://localhost:3000/user-places', {
       placeId: selectedPlace.id
     }).subscribe({
-      next: (responseData) => console.log(responseData);
+      next: (responseData) => console.log(responseData)
     });
   }
 }
