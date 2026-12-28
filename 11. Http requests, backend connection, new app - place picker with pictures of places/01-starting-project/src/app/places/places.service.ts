@@ -33,7 +33,11 @@ export class PlacesService {
 
   addPlaceToUserPlaces(place: Place) {
     const previousPlaces = this.userPlaces();
-    this.userPlaces.set([...previousPlaces, place]);
+
+    // check if the place was aleady added in favorites palces
+    if (!previousPlaces.some((p) => p.id === place.id)){
+       this.userPlaces.set([...previousPlaces, place]);
+    }
 
     return this.httpClient.put('http://localhost:3000/user-places', {
       placeId: place.id,
