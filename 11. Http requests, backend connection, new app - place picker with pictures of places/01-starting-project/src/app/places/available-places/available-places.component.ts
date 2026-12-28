@@ -19,9 +19,12 @@ export class AvailablePlacesComponent implements OnInit {
   private httpClient = inject(HttpClient);
 
   ngOnInit(): void {
-    const subscription = this.httpClient.get<{ places: Place[] }>('http://localhost:3000/places')
+    const subscription = this.httpClient
+      .get<{ places: Place[] }>('http://localhost:3000/places', {
+        observe: 'response'
+      })
       .subscribe({
-        next: (places) => console.log(places.places)
+        next: (response) => console.log(response)
       });
 
     this.destroyRef.onDestroy(() => {
