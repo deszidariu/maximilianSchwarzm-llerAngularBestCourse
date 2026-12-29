@@ -6,6 +6,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { debounceTime } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -20,11 +21,13 @@ export class LoginComponent {
 
   constructor() {
     afterNextRender(() => {
-      const subscr = this.form().valueChanges?.pipe().subscribe({
+      // update localstorage just if the user makes a pause of 500 milliseconds, then update the localsotrage
+      // if the user still typing the localstorage will not be updated,  
+      const subscr = this.form().valueChanges?.pipe(debounceTime(500)).subscribe({
         next: (
           value, 
         ) => {
-          console.log(value);
+         // console.log(value);
           window.localStorage.setItem(
             'saved-login-form',
             JSON.stringify({ email: value.email }),
