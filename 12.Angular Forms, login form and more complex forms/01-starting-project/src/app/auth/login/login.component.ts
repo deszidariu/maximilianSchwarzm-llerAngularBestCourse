@@ -15,6 +15,6 @@ export class LoginComponent {
   });
 
   onSubmit() {
-    this.form.value.email;
+    
   }
 }
