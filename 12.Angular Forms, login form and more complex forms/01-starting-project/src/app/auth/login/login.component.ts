@@ -21,6 +21,19 @@ export class LoginComponent {
 
   constructor() {
     afterNextRender(() => {
+      const savedForm = window.localStorage.getItem('saved-login-form');
+
+      if (savedForm) {
+        const loadedFormData = JSON.parse(savedForm);
+        const savedEmail = loadedFormData.email;
+        setTimeout(() => {
+          this.form().setValue({
+            email: savedEmail,
+            password: ''
+          });
+        }, 1);
+      }
+
       // update localstorage just if the user makes a pause of 500 milliseconds, then update the localsotrage
       // if the user still typing the localstorage will not be updated,  
       const subscr = this.form().valueChanges?.pipe(debounceTime(500)).subscribe({
