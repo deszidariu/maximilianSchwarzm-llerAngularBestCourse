@@ -14,4 +14,13 @@
 
     <button class="button">Login</button>
   </div>
+
+  @if(emailIsInvalid){
+    <p class="contro-error"> Please enter a valid email address.</p>
+  }
+
+  
+  @if(passwordIsInvalid){
+    <p class="contro-error"> Please enter a valid password address. At least 6 characters</p>
+  }
 </form>
