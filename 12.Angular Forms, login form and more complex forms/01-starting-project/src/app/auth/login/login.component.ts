@@ -1,12 +1,27 @@
 import { Component } from '@angular/core';
-import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { of } from 'rxjs';
 
 function mustContainQuestionMark(control: AbstractControl) {
-  if (control.value.includes('?')){
+  if (control.value.includes('?')) {
     return null;
   }
 
   return { doesNotContainQuestionMark: true };
+}
+
+function emailIsUnique(contro: AbstractControl) {
+  if (contro.value !== 'test@example.com') {
+    return of(null);
+  }
+
+  return of({ notUniques: true });
 }
 
 @Component({
@@ -19,24 +34,33 @@ function mustContainQuestionMark(control: AbstractControl) {
 export class LoginComponent {
   form = new FormGroup({
     email: new FormControl('', {
-      validators: [ Validators.required, Validators.email ]
+      validators: [Validators.required, Validators.email],
+      asyncValidators: [emailIsUnique]
     }),
     password: new FormControl('', {
-      validators: [Validators.required, Validators.minLength(6),
-        mustContainQuestionMark
-       ]
-    })
+      validators: [
+        Validators.required,
+        Validators.minLength(6),
+        mustContainQuestionMark,
+      ]
+    }),
   });
 
   get emailIsInvalid() {
-    return this.form.controls.email.touched && this.form.controls.email.dirty && this.form.controls.email.invalid;
+    return (
+      this.form.controls.email.touched &&
+      this.form.controls.email.dirty &&
+      this.form.controls.email.invalid
+    );
   }
 
   get passwordIsInvalid() {
-    return this.form.controls.password.touched && this.form.controls.password.dirty && this.form.controls.password.invalid;
+    return (
+      this.form.controls.password.touched &&
+      this.form.controls.password.dirty &&
+      this.form.controls.password.invalid
+    );
   }
 
-  onSubmit() {
-
-  }
+  onSubmit() {}
 }
