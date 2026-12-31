@@ -10,6 +10,12 @@ export const routes: Routes = [
     },
     {
         path: 'users/:userId', // <your-domain>/users/<userId>
-        component: UserTasksComponent
+        component: UserTasksComponent,
+        children: [
+            {
+                path: 'tasks', // <your-domain>/users/<userId>/tasks
+                component: TasksComponent
+            }
+        ]
     }
 ];
