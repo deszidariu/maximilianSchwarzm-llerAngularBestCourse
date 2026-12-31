@@ -1,11 +1,26 @@
 import { Component } from '@angular/core';
 import {
+  AbstractControl,
   FormArray,
   FormControl,
   FormGroup,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+
+function equalValues(controlName1: string, contorlName2: string) {
+
+  return (control: AbstractControl) => {
+    const val1 = control.get(controlName1)?.value;
+    const val2 = control.get(contorlName2)?.value;
+
+    if (val1 === val2){
+      return null;
+    }
+
+    return { passwordsNotEqual: true };
+  }
+}
 
 @Component({
   selector: 'app-signup',
@@ -26,6 +41,8 @@ export class SignupComponent {
       confirmPassword: new FormControl('', {
         validators: [Validators.required, Validators.minLength(6)],
       }),
+    }, {
+      validators: [equalValues('password', 'confirmPassword')]
     }),
     firstName: new FormControl('', { validators: [Validators.required] }),
     lastName: new FormControl('', { validators: [Validators.required] }),
@@ -51,7 +68,10 @@ export class SignupComponent {
   });
 
   onSubmit() {
-    console.log(this.form);
+    if (this.form.invalid){
+      console.log('INVALID FORM');
+      return;
+    }
   }
 
   onReset() {
