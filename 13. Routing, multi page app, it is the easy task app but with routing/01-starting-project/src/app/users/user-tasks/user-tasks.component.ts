@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, OnInit } from '@angular/core';
+import { Component, computed, DestroyRef, inject, input, OnInit } from '@angular/core';
 import { UsersService } from '../users.service';
 import { ActivatedRoute } from '@angular/router';
 
@@ -11,6 +11,7 @@ import { ActivatedRoute } from '@angular/router';
 export class UserTasksComponent implements OnInit {
   //userId = input.required<string>();
   userName = '';
+  private destroyRef = inject(DestroyRef);
   private usersServie = inject(UsersService);
 
   private activateRoute = inject(ActivatedRoute);
@@ -19,8 +20,12 @@ export class UserTasksComponent implements OnInit {
 
   ngOnInit(): void {
       // alternative to userId = input.required<string>();
-    this.activateRoute.paramMap.subscribe({
+    const subscription = this.activateRoute.paramMap.subscribe({
       next: paramMap => { this.userName = this.usersServie.users.find(user => user.id === paramMap.get('userId'))?.name || '' }
+    });
+
+    this.destroyRef.onDestroy(() => {
+      subscription.unsubscribe();
     });
   }
 }
