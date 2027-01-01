@@ -12,6 +12,7 @@ import { ActivatedRoute, RouterOutlet, RouterLink } from '@angular/router';
 export class UserTasksComponent implements OnInit {
   //userId = input.required<string>();
   userName = '';
+  message = input.required<string>();
   private destroyRef = inject(DestroyRef);
   private usersServie = inject(UsersService);
 
@@ -20,6 +21,8 @@ export class UserTasksComponent implements OnInit {
   // userName = computed(() => this.usersServie.users.find(user => user.id === this.userId())?.name);
 
   ngOnInit(): void {
+    console.log(this.message());
+
     // when you ahcnge the user the snapshot is not changing
     console.log(this.activateRoute.snapshot.paramMap.get('userId'));
       // alternative to userId = input.required<string>();
