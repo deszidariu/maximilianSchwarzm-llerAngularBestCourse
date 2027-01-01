@@ -20,9 +20,9 @@ export class TasksComponent {
   userTasks = computed(() => this.tasksService.allTasks().filter(task => task.userId === this.userId())
   .sort((a, b) => {
     if(this.order() === 'desc'){
-      return a.id > b.id ? -1 : 1;
+      return a.title > b.title ? -1 : 1;
     } else {
-      return a.id > b.id ? 1 : -1;
+      return a.title > b.title ? 1 : -1;
     }
   }));
 
