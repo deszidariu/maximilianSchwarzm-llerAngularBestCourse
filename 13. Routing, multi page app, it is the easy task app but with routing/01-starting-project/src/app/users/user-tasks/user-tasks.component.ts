@@ -20,6 +20,7 @@ export class UserTasksComponent implements OnInit {
   // userName = computed(() => this.usersServie.users.find(user => user.id === this.userId())?.name);
 
   ngOnInit(): void {
+    // when you ahcnge the user the snapshot is not changing
     console.log(this.activateRoute.snapshot.paramMap.get('userId'));
       // alternative to userId = input.required<string>();
     const subscription = this.activateRoute.paramMap.subscribe({
