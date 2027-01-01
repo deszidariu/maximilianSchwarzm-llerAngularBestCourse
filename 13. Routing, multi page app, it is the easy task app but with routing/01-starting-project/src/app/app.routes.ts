@@ -9,6 +9,8 @@ export const routes: Routes = [
     {
         path: '',
         component: NoTaskComponent
+        // redirectTo: 'users/u1',
+        // pathMatch: 'full'
     },
     {
         path: 'users/:userId', // <your-domain>/users/<userId>
