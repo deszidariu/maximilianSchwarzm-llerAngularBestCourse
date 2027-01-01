@@ -1,4 +1,4 @@
-import { NewTaskComponent } from '../tasks/new-task/new-task.component';
+import { canLeaveEditPage, NewTaskComponent } from '../tasks/new-task/new-task.component';
 import { TasksComponent } from '../tasks/tasks.component';
 import { Routes } from '@angular/router';
 
@@ -15,5 +15,6 @@ export const routes: Routes = [
   {
     path: 'tasks/new',
     component: NewTaskComponent,
+    canDeactivate: [canLeaveEditPage]
   },
 ];
