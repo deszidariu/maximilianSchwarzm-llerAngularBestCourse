@@ -18,6 +18,7 @@ export const routes: Routes = [
         data: {
             message: 'Hello'
         },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange',
         resolve: {
             userName: resolveUserName
         }
