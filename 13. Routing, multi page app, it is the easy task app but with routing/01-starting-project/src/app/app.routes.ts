@@ -13,7 +13,8 @@ const dummyCanMatch: CanMatchFn = (route, segments) => {
   const router = inject(Router);
 
   const shouldGetAccess = Math.random();
-  if (shouldGetAccess < 0.5) {
+  // make always authorized
+  if (shouldGetAccess < 1) {
     return true;
   }
 
@@ -36,7 +37,7 @@ export const routes: Routes = [
     data: {
       message: 'Hello',
     },
-    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
+    runGuardsAndResolvers: 'always',
     resolve: {
       userName: resolveUserName,
     },
