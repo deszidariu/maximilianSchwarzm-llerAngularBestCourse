@@ -30,3 +30,7 @@ export const resolveUserName:
     const userName = usersService.users.find(user => user.id === activatedRouteSnapshot.paramMap.get('userId'))?.name || '';
     return userName;
   }
+
+export const resolvePageTitle: ResolveFn<string> = (activatedRoute, routerState) => {
+  return resolveUserName(activatedRoute, routerState) + '\'s Tasks';
+}
